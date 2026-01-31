@@ -1,0 +1,108 @@
+import java.util.Scanner;
+import java.util.ArrayList;
+
+public class StudentManagementSystem{
+    int id;
+    String name;
+    double marks;
+    StudentManagementSystem(int id,String name,double marks){
+        this.id=id;
+        this.name=name;
+        this.marks=marks;
+    }
+    public void setId(int id){
+        this.id=id;
+    }
+    public int getId(){
+        return id;
+    }
+    public void setName(String name){
+        this.name=name;
+    }
+    public String getName(){
+        return name;
+    }
+    public void setMarks(double marks){
+        this.marks=marks;
+    }
+    public double getMarks(){
+        return marks;
+    }
+    public static void main(String[] args){
+        ArrayList<StudentManagementSystem> list = new ArrayList<>();
+        Scanner sc = new Scanner(System.in);
+        
+        while(true){
+            System.out.println("1.Add Student \n2.View Student \n3.Search Student \n4.Delete Student \n5.Exit");
+            System.out.print("Choose Menu:-");
+    
+        int choice = sc.nextInt();
+        
+        switch(choice){
+            case 1:
+                System.out.println("Enter Student Id:");
+                int id=sc.nextInt();
+                System.out.println("Enter Student Name:");
+                String name=sc.next();
+                System.out.println("Enter Student Marks:");
+                double marks=sc.nextDouble();
+                
+                list.add(new StudentManagementSystem(id,name,marks));
+                System.out.println("Student Added Successfully");
+                break;
+                
+            case 2:
+                for(StudentManagementSystem s : list){
+                    System.out.println(s.id+" "+s.name+" "+s.marks);
+                }
+                System.out.println("\n");
+                break;
+                
+            case 3:
+                System.out.println("Enter Student Id to search: ");
+                int sid=sc.nextInt();
+                
+                boolean found=false;
+                for(StudentManagementSystem s: list){
+                    if(s.id==sid){
+                        System.out.println(s.id+" "+s.name+" "+s.marks);
+                        found=true;
+                        break;
+                    }
+                }
+                if(!found){
+                    System.out.println("Student Not Found");
+                }
+                break;
+                
+            case 4:
+                System.out.println("Enter Student Id to delete: ");
+                int did=sc.nextInt();
+                
+                boolean removed=false;
+                for(StudentManagementSystem s : list){
+                    if(s.id==did){
+                        list.remove(s);
+                        removed=true;
+                        break;
+                    }
+                }
+                if(removed){
+                    System.out.println("Student deleted");
+                }
+                else{
+                    System.out.println("Student Not Found");
+                }
+                break;
+                
+            case 5:
+                System.out.println("Thank you");
+                return;
+                
+            default:
+            System.out.println("Invalid Choice!");
+           }
+        }
+        
+    }
+}
